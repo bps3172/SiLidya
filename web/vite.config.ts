@@ -5,6 +5,8 @@ import { VitePWA } from "vite-plugin-pwa";
 // `vite build --mode native` => bundel untuk APK (Capacitor): tanpa service worker,
 // karena aset sudah ada di dalam aplikasi dan SW hanya menambah risiko cache usang.
 export default defineConfig(({ mode }) => ({
+  // Base relatif agar build yang sama aman di GitHub Pages subfolder (/repo/), dev server, dan Capacitor.
+  base: "./",
   plugins: [
     react(),
     ...(mode === "native"
