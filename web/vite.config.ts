@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => ({
             },
             workbox: {
               cleanupOutdatedCaches: true,
+              // Jangan biarkan SPA fallback menimpa halaman peta mandiri (/peta/index.html).
+              navigateFallbackDenylist: [/\/peta\//],
               globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
               // Halaman peta (~4 MB, geometri SLS tertanam) terlalu besar untuk precache;
               // ia diambil saat menu Peta dibuka lalu disimpan di cache "data".
